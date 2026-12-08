@@ -1,19 +1,49 @@
+import type { Metadata } from "next";
+
 import FleetPage from "@/feature/fleet/page";
-import { getMdxContent } from "@/lib/mdx";
 import { getLocalizedFleet } from "@/lib/fleetFetcher";
+import { getMdxContent } from "@/lib/mdx";
+import { getFleetPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-	title: "Heavy Equipment Fleet | Delta Equipment Sudan",
-	description:
-		"Explore Sudan's premier fleet of official JCB excavators, telehandlers, wheel loaders, backhoe loaders, and compaction machinery.",
-};
+export async function generateMetadata({
+	params,
+	searchParams,
+}: {
+	params: Promise<{ locale: string }>;
+	searchParams: Promise<{ category?: string | string[] }>;
+}): Promise<Metadata> {
+	const [{ locale }, { category }] = await Promise.all([params, searchParams]);
+	return getFleetPageMetadata(locale, category);
+}
 
-export default async function Fleet({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Fleet({
+	params,
+}: {
+	params: Promise<{ locale: string }>;
+}) {
 	const { locale } = await params;
-	const heroData = getMdxContent("fleet", locale, "FleetHeroSection")?.frontmatter;
-	const gridData = getMdxContent("fleet", locale, "FleetGridSection")?.frontmatter;
-	const highlightsData = getMdxContent("fleet", locale, "FleetHighlightsSection")?.frontmatter;
+	const heroData = getMdxContent(
+		"fleet",
+		locale,
+		"FleetHeroSection"
+	)?.frontmatter;
+	const gridData = getMdxContent(
+		"fleet",
+		locale,
+		"FleetGridSection"
+	)?.frontmatter;
+	const highlightsData = getMdxContent(
+		"fleet",
+		locale,
+		"FleetHighlightsSection"
+	)?.frontmatter;
 	const fleetItems = getLocalizedFleet(locale);
 
-	return <FleetPage mdxData={{ heroData, gridData, highlightsData }} fleetItems={fleetItems} locale={locale} />;
+	return (
+		<FleetPage
+			fleetItems={fleetItems}
+			locale={locale}
+			mdxData={{ heroData, gridData, highlightsData }}
+		/>
+	);
 }
