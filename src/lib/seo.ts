@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 
+export const SITE_URL =
+	process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
+	"https://deltaequip.net";
+
 interface SeoEntry {
 	title: string;
 	description: string;
