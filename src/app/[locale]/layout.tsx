@@ -11,14 +11,6 @@ import {
 import localFont from "next/font/local";
 import Script from "next/script";
 
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
-
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
-import { ScrollAnimateProvider } from "@/components/layout/ScrollAnimateProvider";
-
-import { getMdxContent } from "@/lib/mdx";
-import Script from "next/script";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { ScrollAnimateProvider } from "@/components/layout/ScrollAnimateProvider";
