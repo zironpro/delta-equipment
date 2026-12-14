@@ -1,3 +1,4 @@
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import {
 	Barlow_Condensed,
@@ -8,6 +9,20 @@ import {
 	Oswald,
 } from "next/font/google";
 import localFont from "next/font/local";
+import Script from "next/script";
+
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
+
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { ScrollAnimateProvider } from "@/components/layout/ScrollAnimateProvider";
+
+import { getMdxContent } from "@/lib/mdx";
+import Script from "next/script";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { ScrollAnimateProvider } from "@/components/layout/ScrollAnimateProvider";
+import { getMdxContent } from "@/lib/mdx";
 import "../globals.css";
 
 const futura = localFont({
@@ -113,13 +128,6 @@ export const metadata: Metadata = {
 	},
 };
 
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
-import { ScrollAnimateProvider } from "@/components/layout/ScrollAnimateProvider";
-
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
-import { getMdxContent } from "@/lib/mdx";
-
 export default async function RootLayout({
 	children,
 	params,
@@ -143,6 +151,13 @@ export default async function RootLayout({
 				<Navbar data={navbarData} />
 				<ScrollAnimateProvider>{children}</ScrollAnimateProvider>
 				<Footer data={footerData} />
+				<Script id="microsoft-clarity" strategy="afterInteractive">
+					{`(function(c,l,a,r,i,t,y){
+						c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+						t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+						y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+					})(window, document, "clarity", "script", "zssz1cg5bp");`}
+				</Script>
 			</body>
 			<GoogleAnalytics gaId="G-KFNT07G98T" />
 		</html>
