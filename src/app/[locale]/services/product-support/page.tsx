@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/seo/JsonLd";
 
-import { JsonLd } from "@/components/seo/JsonLd";
 import ProductSupportPage from "@/feature/services/product-support/page";
 import { getMdxContent } from "@/lib/mdx";
 import { buildProductSupportJsonLd } from "@/lib/schema";

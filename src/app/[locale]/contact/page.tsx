@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/seo/JsonLd";
 
-import { JsonLd } from "@/components/seo/JsonLd";
-import ContactPage from "@/feature/contact/page";
 import { getMdxContent } from "@/lib/mdx";
 import { buildContactJsonLd } from "@/lib/schema";
 import { getPageMetadata } from "@/lib/seo";
