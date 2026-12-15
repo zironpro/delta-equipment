@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/seo/JsonLd";
+
 import AboutUsPage from "@/feature/company/about-us/page";
 import { getMdxContent } from "@/lib/mdx";
+import { buildAboutJsonLd } from "@/lib/schema";
 import { getPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -46,8 +49,17 @@ export default async function AboutRoute({
 	)?.frontmatter;
 
 	return (
-		<AboutUsPage
-			mdxData={{ heroData, whoWeAreData, miningData, presenceData, growthData }}
-		/>
+		<>
+			<JsonLd data={buildAboutJsonLd(locale)} />
+			<AboutUsPage
+				mdxData={{
+					heroData,
+					whoWeAreData,
+					miningData,
+					presenceData,
+					growthData,
+				}}
+			/>
+		</>
 	);
 }

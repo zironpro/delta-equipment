@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/seo/JsonLd";
+
 import AnnualServiceContractPage from "@/feature/services/annual-service-contract/page";
 import { getMdxContent } from "@/lib/mdx";
+import { buildAnnualServiceContractJsonLd } from "@/lib/schema";
 import { getPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -30,5 +33,10 @@ export default async function AnnualServiceContractRoute({
 		"AnnualServiceContentSection"
 	)?.frontmatter;
 
-	return <AnnualServiceContractPage mdxData={{ heroData, contentData }} />;
+	return (
+		<>
+			<JsonLd data={buildAnnualServiceContractJsonLd(locale)} />
+			<AnnualServiceContractPage mdxData={{ heroData, contentData }} />
+		</>
+	);
 }

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/seo/JsonLd";
+
 import HomePage from "@/feature/home/page";
 import { getAllMdxContent, getMdxContent } from "@/lib/mdx";
+import { buildHomeJsonLd } from "@/lib/schema";
 import { getPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -47,16 +50,19 @@ export default async function Home({
 	}
 
 	return (
-		<HomePage
-			mdxData={{
-				heroData,
-				categoryData,
-				overviewData,
-				featuresData,
-				newsData,
-				faqData,
-				ctaData,
-			}}
-		/>
+		<>
+			<JsonLd data={buildHomeJsonLd(locale, faqData?.faqItems)} />
+			<HomePage
+				mdxData={{
+					heroData,
+					categoryData,
+					overviewData,
+					featuresData,
+					newsData,
+					faqData,
+					ctaData,
+				}}
+			/>
+		</>
 	);
 }

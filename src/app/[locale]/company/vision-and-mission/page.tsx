@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/seo/JsonLd";
+
 import VisionMissionPage from "@/feature/company/vision-and-mission/page";
 import { getMdxContent } from "@/lib/mdx";
+import { buildCompanySubpageJsonLd } from "@/lib/schema";
 import { getPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -30,5 +33,10 @@ export default async function VisionMissionRoute({
 		"ContentSection"
 	);
 
-	return <VisionMissionPage mdxData={{ heroMdx, contentMdx }} />;
+	return (
+		<>
+			<JsonLd data={buildCompanySubpageJsonLd(locale, "visionAndMission")} />
+			<VisionMissionPage mdxData={{ heroMdx, contentMdx }} />
+		</>
+	);
 }

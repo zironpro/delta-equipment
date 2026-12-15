@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/seo/JsonLd";
+
 import MessageFromMdPage from "@/feature/company/message-from-md/page";
 import { getMdxContent } from "@/lib/mdx";
+import { buildCompanySubpageJsonLd } from "@/lib/schema";
 import { getPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -30,5 +33,10 @@ export default async function MessageFromMdRoute({
 		"LetterSection"
 	);
 
-	return <MessageFromMdPage mdxData={{ heroMdx, letterMdx }} />;
+	return (
+		<>
+			<JsonLd data={buildCompanySubpageJsonLd(locale, "messageFromMd")} />
+			<MessageFromMdPage mdxData={{ heroMdx, letterMdx }} />
+		</>
+	);
 }

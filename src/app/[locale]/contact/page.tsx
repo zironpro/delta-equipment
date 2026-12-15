@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/seo/JsonLd";
+
+import { JsonLd } from "@/components/seo/JsonLd";
 import ContactPage from "@/feature/contact/page";
 import { getMdxContent } from "@/lib/mdx";
+import { buildContactJsonLd } from "@/lib/schema";
 import { getPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -35,5 +39,10 @@ export default async function ContactRoute({
 		"ContactMapSection"
 	)?.frontmatter;
 
-	return <ContactPage mdxData={{ heroData, formData, mapData }} />;
+	return (
+		<>
+			<JsonLd data={buildContactJsonLd(locale)} />
+			<ContactPage mdxData={{ heroData, formData, mapData }} />
+		</>
+	);
 }

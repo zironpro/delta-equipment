@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/seo/JsonLd";
+
+import { JsonLd } from "@/components/seo/JsonLd";
 import ProductSupportPage from "@/feature/services/product-support/page";
 import { getMdxContent } from "@/lib/mdx";
+import { buildProductSupportJsonLd } from "@/lib/schema";
 import { getPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -30,5 +34,10 @@ export default async function ProductSupportRoute({
 		"ProductSupportContentSection"
 	)?.frontmatter;
 
-	return <ProductSupportPage mdxData={{ heroData, contentData }} />;
+	return (
+		<>
+			<JsonLd data={buildProductSupportJsonLd(locale)} />
+			<ProductSupportPage mdxData={{ heroData, contentData }} />
+		</>
+	);
 }
