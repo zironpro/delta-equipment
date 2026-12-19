@@ -8,8 +8,6 @@ import Link from "next/link";
 
 import { ArrowUpRight, Calendar, Clock, Filter } from "lucide-react";
 
-
-
 import { cn } from "@/lib/utils";
 
 interface NewsArticle {
@@ -20,6 +18,8 @@ interface NewsArticle {
 	date: string;
 	readTime: string;
 	image: string;
+	imageAlt?: string;
+	imageTitle?: string;
 	featured?: boolean;
 }
 
@@ -38,8 +38,6 @@ export function InsightsGridSection({ blogs = [] }: InsightsGridSectionProps) {
 	return (
 		<section className="bg-[#FAF6F0] pb-24 font-sans text-slate-900">
 			<div className="container">
-
-
 				{/* Category Filter Tabs */}
 				<div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-slate-200 border-b pb-4">
 					<div className="flex items-center gap-2">
@@ -51,7 +49,10 @@ export function InsightsGridSection({ blogs = [] }: InsightsGridSectionProps) {
 
 					<div className="flex flex-wrap gap-2">
 						{/* Extract unique categories dynamically, with "All Topics" always first */}
-						{["All Topics", ...Array.from(new Set(blogs.map(b => b.category)))].map((cat) => (
+						{[
+							"All Topics",
+							...Array.from(new Set(blogs.map((b) => b.category))),
+						].map((cat) => (
 							<button
 								className={cn(
 									"cursor-pointer rounded-lg border px-4 py-2 font-bold text-xs transition-all",
@@ -73,17 +74,18 @@ export function InsightsGridSection({ blogs = [] }: InsightsGridSectionProps) {
 				<div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
 					{filteredArticles.map((article) => (
 						<Link
-							href={`/company/insights-and-news/${article.id}` as Route}
 							className="group flex flex-col justify-between overflow-hidden rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-[#FCAF20] hover:shadow-md"
+							href={`/company/insights-and-news/${article.id}` as Route}
 							key={article.id}
 						>
 							<div>
 								<div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
 									<Image
-										alt={article.title}
+										alt={article.imageAlt || article.title}
 										className="object-cover transition-transform duration-500 group-hover:scale-105"
 										fill
 										src={article.image}
+										title={article.imageTitle}
 									/>
 									<span className="absolute top-3 left-3 rounded-md border border-slate-200 bg-white/90 px-3 py-1 font-bold text-[11px] text-slate-950 shadow-sm backdrop-blur-md">
 										{article.category}
@@ -121,7 +123,6 @@ export function InsightsGridSection({ blogs = [] }: InsightsGridSectionProps) {
 					))}
 				</div>
 			</div>
-
 		</section>
 	);
 }

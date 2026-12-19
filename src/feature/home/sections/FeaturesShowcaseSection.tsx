@@ -196,11 +196,12 @@ export function FeaturesShowcaseSection({ content }: { content?: any }) {
 						{/* Top-Left Official JCB & Delta Logos */}
 						<div className="absolute top-4 left-4 z-20 flex items-center gap-3 sm:top-6 sm:left-6">
 							<Image
-								alt="Official JCB Dealer Logo"
+								alt="JCB logo"
 								className="h-7 w-auto object-contain sm:h-9"
 								height={40}
 								priority
-								src="/global/logo.svg"
+								src="/global/jcb-logo.svg"
+								title="Delta Equipment is the authorized JCB dealer in Sudan."
 								width={100}
 							/>
 							<div className="h-6 w-[1px] bg-slate-950/20" />
@@ -233,19 +234,30 @@ export function FeaturesShowcaseSection({ content }: { content?: any }) {
 										<span className="font-medium text-slate-500">
 											{spec.label}
 										</span>
-										<span className="font-bold text-slate-950">{spec.value}</span>
+										<span className="font-bold text-slate-950">
+											{spec.value}
+										</span>
 									</div>
 								))}
 							</div>
 						</div>
 
 						<Image
-							alt="Advanced Heavy Machinery Features and Specifications"
+							alt={
+								data?.mainImageAlt ||
+								"Side view of the JCB 225LCM 22.5-ton tracked excavator"
+							}
 							className="h-auto w-full object-cover object-center"
 							height={900}
 							priority
 							quality={100}
-							src={data?.mainImage || "/images/features-img.webp"}
+							src={
+								data?.mainImage || "/images/jcb-225lcm-excavator-side-view.webp"
+							}
+							title={
+								data?.mainImageTitle ||
+								"JCB 225LCM heavy excavator: 22,500 kg operating weight, 173 HP engine, 6.70 m maximum dig depth."
+							}
 							width={1600}
 						/>
 

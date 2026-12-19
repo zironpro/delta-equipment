@@ -6,7 +6,6 @@ import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { getLocalizedHref } from "@/lib/utils";
 
 import Autoplay from "embla-carousel-autoplay";
 import { ArrowRight, ShieldCheck } from "lucide-react";
@@ -17,6 +16,8 @@ import {
 	CarouselContent,
 	CarouselItem,
 } from "@/components/ui/carousel";
+
+import { getLocalizedHref } from "@/lib/utils";
 
 export function CategorySection({ content }: { content?: any }) {
 	const data = content;
@@ -66,15 +67,21 @@ export function CategorySection({ content }: { content?: any }) {
 								>
 									<Link
 										className="group hover:-translate-y-2 relative flex h-full w-full flex-col items-center justify-end rounded-lg border border-amber-200/80 bg-gradient-to-b from-[#FFFBF2] to-[#FFF3D6] p-6 text-center shadow-soft-lg transition-all duration-300 hover:border-[#FCAF20] hover:shadow-soft-xl"
-										href={getLocalizedHref(currentLocale, `/fleet?category=${category.id}#fleet-catalog`) as Route}
+										href={
+											getLocalizedHref(
+												currentLocale,
+												`/fleet?category=${category.id}#fleet-catalog`
+											) as Route
+										}
 									>
 										{/* Top Pop-Out Machinery Image breaking out of card top edge */}
 										<div className="-mt-16 group-hover:-translate-y-2 relative flex h-40 w-full items-center justify-center transition-transform duration-300 group-hover:scale-105">
 											<Image
-												alt={category.title}
+												alt={category.imageAlt || category.title}
 												className="h-full w-auto object-contain drop-shadow-md"
 												height={180}
 												src={category.image}
+												title={category.imageTitle}
 												width={220}
 											/>
 										</div>

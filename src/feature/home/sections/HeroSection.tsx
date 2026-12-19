@@ -37,20 +37,33 @@ export function HeroSection({ content }: { content?: any }) {
 					}}
 				>
 					<Image
-						alt="Delta Heavy Equipment - Primary Machinery Banner"
+						alt={
+							data?.desktopAlt ||
+							"JCB wheel loader and JCB 225LCM tracked excavator on a construction site in Sudan at sunset"
+						}
 						className="hidden object-cover object-center sm:block"
 						fill
 						priority
 						quality={100}
-						src={data.desktopImage}
+						src={
+							data?.desktopImage ||
+							"/images/jcb-wheel-loader-excavator-sudan.webp"
+						}
+						title={
+							data?.desktopTitle ||
+							"Delta Equipment, authorized JCB dealer in Sudan, supplies wheel loaders and tracked excavators for construction and earthmoving."
+						}
 					/>
 					<Image
-						alt="Delta Heavy Equipment - Primary Machinery Banner"
+						alt={
+							data?.desktopAlt ||
+							"JCB wheel loader and JCB 225LCM tracked excavator on a construction site in Sudan at sunset"
+						}
 						className="block object-cover object-center sm:hidden"
 						fill
 						priority
 						quality={100}
-						src={data.mobileImage}
+						src={data?.mobileImage || "/images/hero-img-mobile.webp"}
 					/>
 					{/* Top-focused dark overlay gradient so sky supports white text while machines at bottom stay bright & highlighted */}
 					<div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/20 to-transparent" />
@@ -59,7 +72,7 @@ export function HeroSection({ content }: { content?: any }) {
 
 			{/* Top-aligned Typography Block placed high in sky area with Parallax and Fade */}
 			<div
-				className="relative z-10 flex container flex-col items-center pt-12 text-center transition-all duration-75 ease-out sm:pt-16 md:pt-20 lg:pt-24"
+				className="container relative z-10 flex flex-col items-center pt-12 text-center transition-all duration-75 ease-out sm:pt-16 md:pt-20 lg:pt-24"
 				style={{
 					transform: `translate3d(0, ${scrollY * 0.15}px, 0)`,
 					opacity: Math.max(0, 1 - scrollY / 500),
@@ -68,7 +81,7 @@ export function HeroSection({ content }: { content?: any }) {
 				<div className="flex flex-col items-center space-y-2 sm:space-y-3">
 					{/* Line 1: Michroma, Weight 400, Letter Spacing 0.08em */}
 					<h2
-						className="font-michroma font-normal text-xs text-white/90 uppercase drop-shadow-md sm:text-sm md:text-base lg:text-lg"
+						className="font-michroma font-normal text-white/90 text-xs uppercase drop-shadow-md sm:text-sm md:text-base lg:text-lg"
 						style={{ letterSpacing: "0.08em" }}
 					>
 						{data.subheading1}
@@ -84,7 +97,7 @@ export function HeroSection({ content }: { content?: any }) {
 
 					{/* Line 3: Michroma, Weight 400, Letter Spacing 0.04em */}
 					<h3
-						className="font-michroma font-normal text-xs text-white/90 uppercase drop-shadow-md sm:text-sm md:text-base lg:text-lg"
+						className="font-michroma font-normal text-white/90 text-xs uppercase drop-shadow-md sm:text-sm md:text-base lg:text-lg"
 						style={{ letterSpacing: "0.04em" }}
 					>
 						{data.subheading2}

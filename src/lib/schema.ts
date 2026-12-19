@@ -226,10 +226,10 @@ function buildOrganizationNode(locale: string): JsonObject {
 		logo: {
 			"@type": "ImageObject",
 			"@id": LOGO_ID,
-			url: `${SITE_URL}/global/logo.svg`,
+			url: `${SITE_URL}/global/delta-equipment-logo.svg`,
 			caption: t.orgName,
 		},
-		image: `${SITE_URL}/images/hero-banner-image.webp`,
+		image: `${SITE_URL}/images/jcb-wheel-loader-excavator-sudan.webp`,
 		telephone: "1024",
 		email: "info@deltaequip.net",
 		address: {
@@ -331,7 +331,7 @@ export function buildHomeJsonLd(
 			breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
 			primaryImageOfPage: {
 				"@type": "ImageObject",
-				url: `${SITE_URL}/images/hero-banner-image.webp`,
+				url: `${SITE_URL}/images/jcb-wheel-loader-excavator-sudan.webp`,
 			},
 			mainEntity: { "@id": ORG_ID },
 		},

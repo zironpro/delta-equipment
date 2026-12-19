@@ -78,11 +78,12 @@ export default function InsightsDetailPage({
 					{blog.image && (
 						<div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
 							<Image
-								alt={blog.title}
+								alt={blog.imageAlt || blog.title}
 								className="object-cover"
 								fill
 								priority
 								src={blog.image}
+								title={blog.imageTitle}
 							/>
 						</div>
 					)}

@@ -3,7 +3,6 @@
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getLocalizedHref } from "@/lib/utils";
 import { useParams } from "next/navigation";
 
 import {
@@ -16,6 +15,8 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+
+import { getLocalizedHref } from "@/lib/utils";
 
 const ICONS: Record<string, React.ElementType> = {
 	shield: ShieldCheck,
@@ -148,11 +149,21 @@ export function OverviewSection({ content }: { content?: any }) {
 						<div className="group relative overflow-hidden rounded-2xl border border-amber-200/80 bg-white p-2.5 shadow-sm transition-all duration-300 hover:border-[#FCAF20] hover:shadow-md">
 							<div className="relative overflow-hidden rounded-xl bg-amber-50/50">
 								<Image
-									alt="JCB Heavy Machinery Fleet Overview"
+									alt={
+										data?.featureImageAlt ||
+										"JCB excavator loading rock into a dump truck at a quarry while a site worker looks on"
+									}
 									className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-103"
 									height={500}
 									priority
-									src={data?.featureImage}
+									src={
+										data?.featureImage ||
+										"/images/jcb-excavator-loading-dump-truck-quarry-sudan.webp"
+									}
+									title={
+										data?.featureImageTitle ||
+										"JCB machinery at work in mining and quarry operations, supplied and supported in Sudan by Delta Equipment."
+									}
 									width={800}
 								/>
 							</div>
@@ -249,10 +260,11 @@ export function OverviewSection({ content }: { content?: any }) {
 					data-animate="scale"
 				>
 					<Image
-						alt="CTA Card Background Pattern"
+						alt=""
+						aria-hidden="true"
 						className="pointer-events-none object-cover"
 						fill
-						src="/images/card-bg.webp"
+						src="/images/cta-card-pattern.webp"
 					/>
 					{/* Gradient Overlay Layer */}
 					<div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FFFDF9]/92 via-[#FFF8EC]/85 to-[#FFF3DC]/90" />
@@ -277,13 +289,19 @@ export function OverviewSection({ content }: { content?: any }) {
 							</div>
 						</div>
 						<div className="flex w-full flex-wrap items-center gap-3.5 sm:w-auto">
-							<Link className="w-full sm:w-auto" href={getLocalizedHref(currentLocale, "/contact") as Route}>
+							<Link
+								className="w-full sm:w-auto"
+								href={getLocalizedHref(currentLocale, "/contact") as Route}
+							>
 								<Button className="h-11 w-full cursor-pointer bg-[#FCAF20] px-6 font-bold font-sans text-slate-950 text-sm shadow-xs transition-colors hover:bg-amber-400 sm:w-auto">
 									<span>{data?.ctaButton1}</span>
 									<ArrowRight className="ml-2 h-4 w-4" />
 								</Button>
 							</Link>
-							<Link className="w-full sm:w-auto" href={getLocalizedHref(currentLocale, "/fleet") as Route}>
+							<Link
+								className="w-full sm:w-auto"
+								href={getLocalizedHref(currentLocale, "/fleet") as Route}
+							>
 								<Button
 									className="h-11 w-full cursor-pointer border border-amber-300 bg-white px-6 font-sans font-semibold text-slate-950 text-sm shadow-xs transition-colors hover:bg-amber-50 sm:w-auto"
 									variant="outline"

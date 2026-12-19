@@ -3,10 +3,11 @@
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getLocalizedHref } from "@/lib/utils";
 import { useParams } from "next/navigation";
 
 import { ArrowUpRight, Calendar, Clock } from "lucide-react";
+
+import { getLocalizedHref } from "@/lib/utils";
 
 interface NewsArticle {
 	id: string;
@@ -16,6 +17,8 @@ interface NewsArticle {
 	date: string;
 	readTime: string;
 	image: string;
+	imageAlt?: string;
+	imageTitle?: string;
 }
 
 export function NewsSection({ content }: { content?: any }) {
@@ -41,7 +44,12 @@ export function NewsSection({ content }: { content?: any }) {
 
 					<Link
 						className="group inline-flex items-center gap-2 font-medium font-sans text-slate-900 text-sm transition-colors hover:text-[#D49800]"
-						href={getLocalizedHref(currentLocale, "/company/insights-and-news") as Route}
+						href={
+							getLocalizedHref(
+								currentLocale,
+								"/company/insights-and-news"
+							) as Route
+						}
 					>
 						<span>{data?.viewAllText}</span>
 						<ArrowUpRight className="group-hover:-translate-y-0.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -53,17 +61,23 @@ export function NewsSection({ content }: { content?: any }) {
 					{data?.articles?.map((article: any) => (
 						<Link
 							className="group hover:-translate-y-1 flex cursor-pointer flex-col overflow-hidden rounded-lg border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-slate-900/5"
-							href={getLocalizedHref(currentLocale, `/company/insights-and-news/${article.id}`) as Route}
+							href={
+								getLocalizedHref(
+									currentLocale,
+									`/company/insights-and-news/${article.id}`
+								) as Route
+							}
 							key={article.id}
 						>
 							{/* Article Image Container */}
 							<div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
 								<Image
-									alt={article.title}
+									alt={article.imageAlt || article.title}
 									className="object-cover transition-transform duration-500 group-hover:scale-105"
 									fill
 									sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 									src={article.image}
+									title={article.imageTitle}
 								/>
 								{/* Category Badge overlay */}
 								<div className="absolute top-4 left-4 rounded-lg bg-slate-950/90 px-3 py-1 font-semibold text-[#FFB800] text-xs backdrop-blur-sm">

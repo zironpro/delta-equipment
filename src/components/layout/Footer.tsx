@@ -1,15 +1,17 @@
 "use client";
 
 import { useState } from "react";
+
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { ChevronDown, Clock, Mail, MapPin, PhoneCall } from "lucide-react";
 
-import { DeltaLogo } from "./DeltaLogo";
 import { cn, getLocalizedHref } from "@/lib/utils";
-import { usePathname } from "next/navigation";
+
+import { DeltaLogo } from "./DeltaLogo";
 
 export function Footer({ data }: { data?: any }) {
 	const [equipmentOpen, setEquipmentOpen] = useState(false);
@@ -26,25 +28,30 @@ export function Footer({ data }: { data?: any }) {
 			<div className="container pt-16 pb-12 lg:pt-20">
 				<div className="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-16">
 					{/* Brand Column (4 cols) */}
-					<div className="lg:col-span-4 lg:mb-0 mb-6">
+					<div className="mb-6 lg:col-span-4 lg:mb-0">
 						<div className="flex items-center gap-4">
-							<Link className="inline-block" href={getLocalizedHref(currentLocale, "/")}>
-								<DeltaLogo className="h-9 w-auto text-white" />
+							<Link
+								className="inline-block"
+								href={getLocalizedHref(currentLocale, "/")}
+							>
+								<DeltaLogo className="h-9 w-auto brightness-0 invert" />
 							</Link>
 							<div className="h-7 w-[1px] bg-zinc-800" />
 							<Image
-								alt="JCB Official Logo"
+								alt="JCB logo"
 								className="h-8 w-auto rounded-sm object-contain"
 								height={36}
 								priority
-								src="/global/logo.svg"
+								src="/global/jcb-logo.svg"
+								title="Delta Equipment is the authorized JCB dealer in Sudan."
 								unoptimized
 								width={92}
 							/>
 						</div>
 
 						<p className="mt-5 max-w-sm font-sans text-slate-400 text-sm leading-relaxed">
-							{data?.companyDescription || "Sudan's official authorized dealer for JCB heavy industrial machinery, high-payload excavators, Loadall telehandlers, and power generation solutions."}
+							{data?.companyDescription ||
+								"Sudan's official authorized dealer for JCB heavy industrial machinery, high-payload excavators, Loadall telehandlers, and power generation solutions."}
 						</p>
 
 						{/* Social Media Links (Rounded LG SVG Icons) */}
@@ -107,7 +114,7 @@ export function Footer({ data }: { data?: any }) {
 					</div>
 
 					{/* Links Column 1: Machinery Spectrum (3 cols) */}
-					<div className="lg:col-span-3 border-zinc-900 border-t lg:border-none pt-4 lg:pt-0">
+					<div className="border-zinc-900 border-t pt-4 lg:col-span-3 lg:border-none lg:pt-0">
 						<button
 							className="flex w-full cursor-pointer items-center justify-between font-bold font-heading text-lg text-white uppercase tracking-wider focus:outline-none lg:cursor-auto"
 							onClick={() => setEquipmentOpen(!equipmentOpen)}
@@ -127,15 +134,32 @@ export function Footer({ data }: { data?: any }) {
 								!equipmentOpen && "hidden"
 							)}
 						>
-							{(data?.equipmentLinks || [
-								{ label: "Tracked Excavators", href: "/fleet?category=excavators" },
-								{ label: "Telescopic Handlers", href: "/fleet?category=telehandlers" },
-								{ label: "Wheel Loaders", href: "/fleet?category=wheel-loaders" },
-								{ label: "Backhoe Loaders", href: "/fleet?category=backhoes" },
-								{ label: "Compaction Rollers", href: "/fleet?category=compaction" },
-								{ label: "Site Dumpers", href: "/fleet?category=dumpers" },
-								{ label: "Power Generators", href: "/fleet?category=power" },
-							]).map((item: any) => (
+							{(
+								data?.equipmentLinks || [
+									{
+										label: "Tracked Excavators",
+										href: "/fleet?category=excavators",
+									},
+									{
+										label: "Telescopic Handlers",
+										href: "/fleet?category=telehandlers",
+									},
+									{
+										label: "Wheel Loaders",
+										href: "/fleet?category=wheel-loaders",
+									},
+									{
+										label: "Backhoe Loaders",
+										href: "/fleet?category=backhoes",
+									},
+									{
+										label: "Compaction Rollers",
+										href: "/fleet?category=compaction",
+									},
+									{ label: "Site Dumpers", href: "/fleet?category=dumpers" },
+									{ label: "Power Generators", href: "/fleet?category=power" },
+								]
+							).map((item: any) => (
 								<li key={item.label}>
 									<Link
 										className="inline-flex items-center text-slate-400 transition-colors hover:text-[#FFB800]"
@@ -149,7 +173,7 @@ export function Footer({ data }: { data?: any }) {
 					</div>
 
 					{/* Links Column 2: Service & Legal (2 cols) */}
-					<div className="lg:col-span-2 border-zinc-900 border-t lg:border-none pt-4 lg:pt-0">
+					<div className="border-zinc-900 border-t pt-4 lg:col-span-2 lg:border-none lg:pt-0">
 						<button
 							className="flex w-full cursor-pointer items-center justify-between font-bold font-heading text-lg text-white uppercase tracking-wider focus:outline-none lg:cursor-auto"
 							onClick={() => setServicesOpen(!servicesOpen)}
@@ -169,28 +193,30 @@ export function Footer({ data }: { data?: any }) {
 								!servicesOpen && "hidden"
 							)}
 						>
-							{(data?.servicesLinks || [
-								{
-									label: "24/7 Field Support",
-									href: "/services/product-support",
-								},
-								{
-									label: "Factory Warranty",
-									href: "/services/product-support",
-								},
-								{
-									label: "OEM Spare Parts",
-									href: "/services/product-support",
-								},
-								{
-									label: "Annual Service Contract",
-									href: "/services/annual-service-contract",
-								},
-								{
-									label: "Preventive Maintenance",
-									href: "/services/annual-service-contract",
-								},
-							]).map((item: any) => (
+							{(
+								data?.servicesLinks || [
+									{
+										label: "24/7 Field Support",
+										href: "/services/product-support",
+									},
+									{
+										label: "Factory Warranty",
+										href: "/services/product-support",
+									},
+									{
+										label: "OEM Spare Parts",
+										href: "/services/product-support",
+									},
+									{
+										label: "Annual Service Contract",
+										href: "/services/annual-service-contract",
+									},
+									{
+										label: "Preventive Maintenance",
+										href: "/services/annual-service-contract",
+									},
+								]
+							).map((item: any) => (
 								<li key={item.label}>
 									<Link
 										className="inline-flex items-center text-slate-400 transition-colors hover:text-[#FFB800]"
@@ -204,7 +230,7 @@ export function Footer({ data }: { data?: any }) {
 					</div>
 
 					{/* Links Column 3: Contact & Sudan HQ (3 cols) */}
-					<div className="lg:col-span-3 border-zinc-900 border-t lg:border-none pt-4 lg:pt-0">
+					<div className="border-zinc-900 border-t pt-4 lg:col-span-3 lg:border-none lg:pt-0">
 						<button
 							className="flex w-full cursor-pointer items-center justify-between font-bold font-heading text-lg text-white uppercase tracking-wider focus:outline-none lg:cursor-auto"
 							onClick={() => setHqOpen(!hqOpen)}
@@ -227,14 +253,15 @@ export function Footer({ data }: { data?: any }) {
 							<li className="flex items-start gap-3">
 								<MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#FFB800]" />
 								<span>
-									{data?.hqAddress || "Airport Street, Block 4, Plot No. 388, Atbari City, River Nile State, Sudan"}
+									{data?.hqAddress ||
+										"Airport Street, Block 4, Plot No. 388, Atbari City, River Nile State, Sudan"}
 								</span>
 							</li>
 							<li className="flex items-center gap-3">
 								<PhoneCall className="h-4 w-4 shrink-0 text-[#FFB800]" />
 								<a
 									className="font-mono transition-colors hover:text-[#FFB800]"
-									href={`tel:${data?.hqPhone?.replace(/\s/g, '') || "1024"}`}
+									href={`tel:${data?.hqPhone?.replace(/\s/g, "") || "1024"}`}
 								>
 									{data?.hqPhone || "1024"}
 								</a>
@@ -259,7 +286,8 @@ export function Footer({ data }: { data?: any }) {
 				{/* Bottom Sub-footer */}
 				<div className="mt-14 flex flex-col items-center justify-between gap-4 border-zinc-900 border-t pt-8 font-sans text-slate-500 text-xs sm:flex-row">
 					<p>
-						{data?.copyright || "© 2026 DELTA EQUIPMENT. Official JCB Dealer in Sudan. All rights reserved."}
+						{data?.copyright ||
+							"© 2026 DELTA EQUIPMENT. Official JCB Dealer in Sudan. All rights reserved."}
 					</p>
 
 					<p className="text-slate-400">

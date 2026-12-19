@@ -57,7 +57,7 @@ export function NotFoundView() {
 							className="h-auto w-full object-contain drop-shadow-[0_14px_18px_rgba(12,14,18,0.16)]"
 							height={540}
 							priority
-							src="/images/catagory/backheo-loaders.webp"
+							src="/images/catagory/jcb-backhoe-loader.webp"
 							width={800}
 						/>
 						{/* Ground Shadow / Yellow Accent Line */}
